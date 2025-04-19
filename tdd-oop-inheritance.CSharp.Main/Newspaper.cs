@@ -6,26 +6,36 @@ using System.Threading.Tasks;
 
 namespace tdd_oop_inheritance.CSharp.Main
 {
-    public class Newspaper
+    public class Newspaper : LibItem
     {
-        public string title;
-
-        Boolean onLoan = false;
 
         public Newspaper(string title) {
             this.title = title;
         }
 
-        public bool isOnLoan() {
-            return onLoan;
+        public override string checkIn()
+        {
+            if (!this.isOnLoan())
+            {
+                return "newspapers are not available for loan";
+            }
+
+            this.onLoan = false;
+
+            return "item has been checked in";
         }
 
-        public string checkIn() {
-            return "newspapers are not available for loan";
-        }
+        public override string checkOut()
+        {
+            if (this.isOnLoan())
+            {
+                return "newspapers are not available for loan";
+            }
 
-        public string checkOut() {
-            return "newspapers are not available for loan";
+            this.onLoan = true;
+
+            return "item has been checked out";
         }
     }
 }
+
