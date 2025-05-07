@@ -6,15 +6,18 @@ using System.Threading.Tasks;
 
 namespace tdd_oop_inheritance.CSharp.Main
 {
-    public class Article {
+    public class Article : LibraryItem {
         public string title;
+        public Author _author { get; set; }
 
         bool onLoan = false;
 
-        public Article(string title) {
+        public Article(string title, Author author) : base(title)
+        {
             this.title = title;
+            this._author = author;
         }
-        
+        /*
         public bool isOnLoan()  {
             return onLoan;
         }
@@ -37,6 +40,6 @@ namespace tdd_oop_inheritance.CSharp.Main
             this.onLoan = true;
 
             return "item has been checked out";
-        }
+        }*/
     }
 }
